@@ -1,0 +1,6 @@
+{
+  "name": "Media Equip Booking",
+  "description": "A professional equipment booking system for media departments with PDF uploads and real-time conflict prevention.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

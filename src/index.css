@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-primary: #2563EB;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent-orange: #EA580C;
+  
+  --color-background: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-card-border: #E2E8F0;
+  
+  --color-muted: #64748B;
+  --color-muted-foreground: #94A3B8;
+  
+  --radius-xl: 18px;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --color-background: #F8FAFC;
+    --color-card: #FFFFFF;
+    --color-card-border: #E2E8F0;
+    --text-main: #0F172A;
+    --scrollbar-thumb: #E2E8F0;
+  }
+
+  .dark {
+    --color-background: #090D16;
+    --color-card: #151D30;
+    --color-card-border: #222F4C;
+    --text-main: #F8FAFC;
+    --scrollbar-thumb: #222F4C;
+  }
+
+  body {
+    @apply bg-background text-[--text-main] font-sans antialiased transition-colors duration-300 text-base leading-relaxed;
+  }
+
+  h1, .app-h1 {
+    @apply font-display text-4xl md:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-50 transition-colors duration-200;
+  }
+
+  h2, .app-h2 {
+    @apply font-display text-2xl md:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 transition-colors duration-200;
+  }
+
+  h3, .app-h3 {
+    @apply font-display text-lg md:text-xl font-semibold tracking-tight text-neutral-800 dark:text-neutral-100 transition-colors duration-200;
+  }
+
+  h4, .app-h4 {
+    @apply font-display text-sm font-semibold tracking-wider uppercase text-neutral-500 dark:text-neutral-400 transition-colors duration-200;
+  }
+
+  p {
+    @apply text-base text-neutral-600 dark:text-neutral-300 leading-relaxed transition-colors duration-200;
+  }
+}
+
+/* Premium Glass & Component Classes */
+.card {
+  @apply bg-card border border-card-border rounded-2xl shadow-sm hover:shadow-md/5 transition-all duration-300;
+}
+
+.badge {
+  @apply text-[11px] bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-300 px-2.5 py-1 rounded-xl font-medium transition-colors;
+}
+
+.status-pill {
+  @apply text-[10px] px-2.5 py-1 rounded-xl font-bold uppercase tracking-wider;
+}
+
+.status-available { @apply bg-[#DCFCE7] text-[#15803D] dark:bg-emerald-950/40 dark:text-emerald-400; }
+.status-unavailable { @apply bg-[#FEE2E2] text-[#B91C1C] dark:bg-red-950/40 dark:text-red-400; }
+
+/* Unified Premium Buttons with Harlow tactile touch */
+.btn-primary {
+  @apply inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center bg-neutral-100 hover:bg-neutral-200 active:scale-[0.98] dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 font-semibold text-sm px-5 py-2.5 rounded-xl transition-all focus:outline-none disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all focus:outline-none disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center bg-transparent border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-semibold text-sm px-5 py-2.5 rounded-xl transition-all focus:outline-none disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400 font-semibold text-sm px-3 py-2 rounded-lg transition-all focus:outline-none disabled:opacity-50 disabled:pointer-events-none;
+}
+
+/* Clean Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
